@@ -1,24 +1,161 @@
 <!DOCTYPE html>
-<html>
+<html lang="fr">
     <head>
         <meta charset="UTF-8">
-        <title>{% block title %}Welcome!{% endblock %}</title>
-        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <title>
+            {% block title %}Knowledge Learning{% endblock %}
+        </title>
+        <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}?v=2">
+
         {% block stylesheets %}
         {% endblock %}
 
         {% block javascripts %}
-            {% block importmap %}{{ importmap('app') }}{% endblock %}
+            {% block importmap %}
+                {{ importmap('app') }}
+            {% endblock %}
         {% endblock %}
 
         {% set frankenphp_hot_reload = app.request.server.get('FRANKENPHP_HOT_RELOAD') %}
         {% if frankenphp_hot_reload %}
-        <meta name="frankenphp-hot-reload:url" content="{{ frankenphp_hot_reload }}">
-        <script src="https://cdn.jsdelivr.net/npm/idiomorph"></script>
-        <script src="https://cdn.jsdelivr.net/npm/frankenphp-hot-reload/+esm" type="module"></script>
+            <meta name="frankenphp-hot-reload:url" content="{{ frankenphp_hot_reload }}">
+            <script src="https://cdn.jsdelivr.net/npm/idiomorph"></script>
+            <script src="https://cdn.jsdelivr.net/npm/frankenphp-hot-reload/+esm" type="module"></script>
         {% endif %}
     </head>
+
     <body>
-        {% block body %}{% endblock %}
+
+        {# Common website header #}
+        <header class="site-header">
+
+            <div class="site-brand">
+                <img
+                    src="{{ asset('images/logo.jpg') }}"
+                    alt="Logo Knowledge Learning"
+                    class="site-logo"
+                >
+                <p>Développez vos compétences</p>
+            </div>
+
+            {% set currentRoute = app.request.attributes.get('_route') %}
+
+            {# Display member navigation only for authenticated users. #}
+            {% set showMemberMenu = is_granted('ROLE_USER') %}
+
+            {# Identify administrators and select the appropriate home route. #}
+            {% set isAdmin = is_granted('ROLE_ADMIN') %}
+            {% set homeRoute = isAdmin ? 'app_view_site' : 'app_home' %}
+
+            <nav class="main-navigation" aria-label="Navigation principale">
+
+                {% if showMemberMenu %}
+
+                    {# Member navigation #}
+                    <a
+                        href="{{ path(homeRoute) }}"
+                        class="{{ currentRoute == homeRoute ? 'active' : '' }}"
+                    >
+                        Accueil
+                    </a>
+
+                    <a
+                        href="{{ path('app_formations') }}"
+                        class="{{ currentRoute == 'app_formations' ? 'active' : '' }}"
+                    >
+                        Nos formations
+                    </a>
+
+                    <a
+                        href="{{ path('app_my_formations') }}"
+                        class="{{ currentRoute in ['app_my_formations', 'app_lesson'] ? 'active' : '' }}"
+                    >
+                        Mes formations
+                    </a>
+
+                    <a
+                        href="{{ path('app_certificates') }}"
+                        class="{{ currentRoute == 'app_certificates' ? 'active' : '' }}"
+                    >
+                        Mes certificats
+                    </a>
+
+                    <a
+                        href="{{ path('app_account') }}"
+                        class="{{ currentRoute == 'app_account' ? 'active' : '' }}"
+                    >
+                        Mon compte
+                    </a>
+
+                    {# Display the administration dashboard link only for administrators. #}
+                    {% if isAdmin %}
+                        <a href="{{ path('app_admin_dashboard') }}">
+                            Retour au back-office
+                        </a>
+                    {% endif %}
+
+                    <a href="{{ path('app_logout') }}">Déconnexion</a>
+
+                {% else %}
+
+                    {# Visitor navigation #}
+                    <a
+                        href="{{ path('app_home') }}"
+                        class="{{ currentRoute == 'app_home' ? 'active' : '' }}"
+                    >
+                        Accueil
+                    </a>
+
+                    <a
+                        href="{{ path('app_registration') }}"
+                        class="{{ currentRoute == 'app_registration' ? 'active' : '' }}"
+                    >
+                        S'inscrire
+                    </a>
+
+                    <a
+                        href="{{ path('app_login') }}"
+                        class="{{ currentRoute == 'app_login' ? 'active' : '' }}"
+                    >
+                        Se connecter
+                    </a>
+
+                {% endif %}
+
+            </nav>
+        </header>
+
+        {# Content specific to each page #}
+        <main class="site-main">
+            {% block body %}{% endblock %}
+        </main>
+
+        {# Common website footer #}
+        <footer class="site-footer">
+
+            <div class="footer-contact">
+                <h3>Contactez-nous</h3>
+                <p>☎ +228 90 12 34 56</p>
+                <p>✉ contact@knowledge-learning.com</p>
+            </div>
+
+            <div class="footer-location">
+                <p>📍 Lomé, Togo</p>
+            </div>
+
+            <div class="footer-legal">
+                <div class="footer-links">
+                    <a href="#">Mentions légales</a>
+                    <span>|</span>
+                    <a href="#">Politique de confidentialité</a>
+                </div>
+
+                <p>© 2026 Knowledge Learning – Tous droits réservés.</p>
+            </div>
+
+        </footer>
+
     </body>
 </html>

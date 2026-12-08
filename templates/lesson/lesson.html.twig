@@ -1,0 +1,141 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ lesson.title }} - Knowledge Learning{% endblock %}
+
+{% block body %}
+
+    <section class="lesson-page">
+
+        {# Breadcrumb navigation #}
+        <nav class="lesson-breadcrumb" aria-label="Fil d'Ariane">
+
+            <a href="{{ path('app_my_formations') }}">
+                🏠 Mes formations
+            </a>
+
+            <span class="separator">›</span>
+
+            <span>{{ lesson.cursus.title }}</span>
+
+            <span class="separator">›</span>
+
+            <span class="current">
+                Leçon {{ lesson.position }} : {{ lesson.title }}
+            </span>
+
+        </nav>
+
+        <h1>
+            Leçon {{ lesson.position }} : {{ lesson.title }}
+        </h1>
+
+        {# Display success messages #}
+        {% for message in app.flashes('success') %}
+
+            <div class="formation-alert formation-alert-success"
+                 role="status">
+                {{ message }}
+            </div>
+
+        {% endfor %}
+
+        {# Display error messages #}
+        {% for message in app.flashes('error') %}
+
+            <div class="formation-alert formation-alert-error"
+                 role="alert">
+                {{ message }}
+            </div>
+
+        {% endfor %}
+
+        <div class="lesson-content">
+
+            {# Display the lesson content from the database #}
+            <article class="lesson-course">
+
+                <h2>Fiche de cours</h2>
+
+                <div class="lesson-course-text">
+                    {{ lesson.content|nl2br }}
+                </div>
+
+            </article>
+
+            {# Display the lesson video #}
+            <div class="lesson-video">
+
+                {% if lesson.videoUrl is not empty %}
+
+                    <video
+                        controls
+                        preload="metadata"
+                        aria-label="Vidéo de la leçon {{ lesson.title }}"
+                    >
+
+                        <source src="{{ lesson.videoUrl }}">
+
+                        Votre navigateur ne prend pas en charge
+                        la lecture vidéo.
+
+                    </video>
+
+                {% else %}
+
+                    <p>Aucune vidéo disponible.</p>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+        {# Display the current lesson validation status #}
+        <div class="lesson-validation">
+
+            {% if validated %}
+
+                {# Disable the button when the lesson is already validated #}
+                <button
+                    type="button"
+                    class="lesson-validation-button"
+                    disabled
+                >
+                    ✓ Leçon validée
+                </button>
+
+            {% else %}
+
+                {# Submit a secure lesson validation request #}
+                <form
+                    method="post"
+                    action="{{ path('app_lesson_validate', {
+                        'id': lesson.id
+                    }) }}"
+                >
+
+                    {# Protect the validation request against CSRF attacks #}
+                    <input
+                        type="hidden"
+                        name="_token"
+                        value="{{ csrf_token(
+                            'validate_lesson_' ~ lesson.id
+                        ) }}"
+                    >
+
+                    <button
+                        type="submit"
+                        class="lesson-validation-button"
+                    >
+                        ✓ Valider la leçon
+                    </button>
+
+                </form>
+
+            {% endif %}
+
+        </div>
+
+    </section>
+
+{% endblock %}

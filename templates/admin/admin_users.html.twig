@@ -1,0 +1,594 @@
+{% extends 'admin/base_admin.html.twig' %}
+
+{% block title %}Gestion des utilisateurs - Knowledge Learning{% endblock %}
+
+{% block body %}
+
+    {# Preserve search criteria during administrative actions #}
+    {% set filters = {
+        search: search,
+        role: role,
+        status: status,
+        activity: activity
+    } %}
+
+    <section class="admin-users-page">
+
+        <h1>Gestion des utilisateurs</h1>
+
+        <p class="admin-users-intro">
+            Consultez et gérez les comptes utilisateurs
+            de la plateforme Knowledge Learning.
+        </p>
+
+        {# Display administrative action results #}
+        {% for message in app.flashes('success') %}
+            <div class="formation-alert formation-alert-success"
+                 role="status">
+                {{ message }}
+            </div>
+        {% endfor %}
+
+        {% for message in app.flashes('error') %}
+            <div class="formation-alert formation-alert-error"
+                 role="alert">
+                {{ message }}
+            </div>
+        {% endfor %}
+
+        {# Search and filter controls #}
+        <section class="admin-users-search-section"
+                 aria-label="Recherche des utilisateurs">
+
+            <form
+                method="get"
+                action="{{ path('app_admin_users') }}"
+                class="admin-users-search"
+            >
+
+                {# Search by name or email #}
+                <div class="admin-users-search-field">
+
+                    <label for="user-search" class="visually-hidden">
+                        Rechercher par nom ou e-mail
+                    </label>
+
+                    <input
+                        type="search"
+                        id="user-search"
+                        name="search"
+                        value="{{ search }}"
+                        placeholder="Rechercher par nom ou e-mail..."
+                    >
+
+                </div>
+
+                {# Filter by role #}
+                <div class="admin-users-filter">
+
+                    <label for="user-role">Rôle :</label>
+
+                    <select id="user-role" name="role">
+
+                        <option value=""
+                            {{ role == '' ? 'selected' : '' }}>
+                            Tous les rôles
+                        </option>
+
+                        <option value="client"
+                            {{ role == 'client' ? 'selected' : '' }}>
+                            Client
+                        </option>
+
+                        <option value="admin"
+                            {{ role == 'admin' ? 'selected' : '' }}>
+                            Administrateur
+                        </option>
+
+                    </select>
+
+                </div>
+
+                {# Filter by email verification #}
+                <div class="admin-users-filter">
+
+                    <label for="user-status">Vérification :</label>
+
+                    <select id="user-status" name="status">
+
+                        <option value=""
+                            {{ status == '' ? 'selected' : '' }}>
+                            Tous
+                        </option>
+
+                        <option value="verified"
+                            {{ status == 'verified' ? 'selected' : '' }}>
+                            Vérifié
+                        </option>
+
+                        <option value="unverified"
+                            {{ status == 'unverified' ? 'selected' : '' }}>
+                            Non vérifié
+                        </option>
+
+                    </select>
+
+                </div>
+
+                {# Filter by account activity status #}
+                <div class="admin-users-filter">
+
+                    <label for="user-activity">Statut :</label>
+
+                    <select id="user-activity" name="activity">
+
+                        <option value=""
+                            {{ activity == '' ? 'selected' : '' }}>
+                            Tous
+                        </option>
+
+                        <option value="active"
+                            {{ activity == 'active' ? 'selected' : '' }}>
+                            Actif
+                        </option>
+
+                        <option value="inactive"
+                            {{ activity == 'inactive' ? 'selected' : '' }}>
+                            Inactif
+                        </option>
+
+                        <option value="pending"
+                            {{ activity == 'pending' ? 'selected' : '' }}>
+                            En attente
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <button
+                    type="submit"
+                    class="admin-users-search-button"
+                >
+                    Rechercher
+                </button>
+
+            </form>
+
+            {# Reset all search criteria #}
+            {% if search or role or status or activity %}
+
+                <p>
+                    <a href="{{ path('app_admin_users') }}">
+                        Afficher tous les utilisateurs
+                    </a>
+                </p>
+
+            {% endif %}
+
+        </section>
+
+        {# Registered users table #}
+        <section class="admin-users-section"
+                 aria-label="Liste des utilisateurs">
+
+            <div class="admin-users-table-wrapper">
+
+                <table class="admin-users-table">
+
+                    <thead>
+                        <tr>
+                            <th scope="col">Nom complet</th>
+                            <th scope="col">Email</th>
+                            <th scope="col">Rôle</th>
+                            <th scope="col">Vérifié</th>
+                            <th scope="col">Statut</th>
+                            <th scope="col">Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for user in users %}
+
+                            <tr>
+
+                                <td>{{ user.fullName }}</td>
+
+                                <td>{{ user.email }}</td>
+
+                                <td>
+                                    {{ 'ROLE_ADMIN' in user.roles
+                                        ? 'Administrateur'
+                                        : 'Client' }}
+                                </td>
+
+                                <td>
+                                    {{ user.isVerified ? 'Oui' : 'Non' }}
+                                </td>
+
+                                {# Display the effective account status #}
+                                <td>
+
+                                    {% if not user.isActive %}
+
+                                        <span class="admin-status-inactive">
+                                            Inactif
+                                        </span>
+
+                                    {% elseif not user.isVerified %}
+
+                                        <span class="admin-status-pending">
+                                            En attente
+                                        </span>
+
+                                    {% else %}
+
+                                        <span class="admin-status-active">
+                                            Actif
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+                                <td>
+
+                                    {# Display selected user details #}
+                                    <a
+                                        href="{{ path(
+                                            'app_admin_users',
+                                            filters|merge({
+                                                user: user.id
+                                            })
+                                        ) }}#user-details"
+                                        class="admin-user-view-button"
+                                    >
+                                        Voir
+                                    </a>
+
+                                </td>
+
+                            </tr>
+
+                        {% else %}
+
+                            <tr>
+                                <td colspan="6">
+                                    Aucun utilisateur trouvé.
+                                </td>
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        {# Selected user details #}
+        {% if selectedUser is not null %}
+
+            <section
+                class="admin-user-details"
+                id="user-details"
+                aria-label="Détails de l'utilisateur"
+            >
+
+                <div class="admin-user-details-header">
+
+                    <h2>
+                        Détails de {{ selectedUser.fullName }}
+                    </h2>
+
+                    <div class="admin-user-details-actions">
+
+                        {# Activate or deactivate customer accounts only #}
+                        {% if 'ROLE_ADMIN' not in selectedUser.roles %}
+
+                            <form
+                                method="post"
+                                action="{{ path(
+                                    'app_admin_user_status',
+                                    {id: selectedUser.id}
+                                ) }}"
+                            >
+
+                                {# Protect the account status form #}
+                                <input
+                                    type="hidden"
+                                    name="_token"
+                                    value="{{ csrf_token(
+                                        'user_status_' ~ selectedUser.id
+                                    ) }}"
+                                >
+
+                                {# Preserve current search filters #}
+                                {% for name, value in filters %}
+
+                                    <input
+                                        type="hidden"
+                                        name="{{ name }}"
+                                        value="{{ value }}"
+                                    >
+
+                                {% endfor %}
+
+                                <button
+                                    type="submit"
+                                    name="account_action"
+                                    value="{{ selectedUser.isActive
+                                        ? 'deactivate'
+                                        : 'activate' }}"
+                                    class="admin-user-role-button"
+                                >
+                                    {{ selectedUser.isActive
+                                        ? 'Désactiver le compte'
+                                        : 'Activer le compte' }}
+                                </button>
+
+                            </form>
+
+                        {% endif %}
+
+                        {# Close details while preserving search criteria #}
+                        <a
+                            href="{{ path(
+                                'app_admin_users',
+                                filters
+                            ) }}"
+                            class="admin-user-close-button"
+                            aria-label="Fermer les détails"
+                        >
+                            ×
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <div class="admin-user-details-content">
+
+                    {# Personal information: read-only #}
+                    <h3>Informations personnelles</h3>
+
+                    <div class="admin-user-detail-row">
+                        <strong>Nom complet :</strong>
+                        <span>{{ selectedUser.fullName }}</span>
+                    </div>
+
+                    <div class="admin-user-detail-row">
+                        <strong>Adresse e-mail :</strong>
+                        <span>{{ selectedUser.email }}</span>
+                    </div>
+
+                    <div class="admin-user-detail-row">
+
+                        <strong>Rôle :</strong>
+
+                        <span>
+                            {{ 'ROLE_ADMIN' in selectedUser.roles
+                                ? 'Administrateur'
+                                : 'Client' }}
+                        </span>
+
+                    </div>
+
+                    <div class="admin-user-detail-row">
+                        <strong>E-mail vérifié :</strong>
+                        <span>
+                            {{ selectedUser.isVerified ? 'Oui' : 'Non' }}
+                        </span>
+                    </div>
+
+                    {# Display the selected account status #}
+                    <div class="admin-user-detail-row">
+
+                        <strong>Statut du compte :</strong>
+
+                        {% if not selectedUser.isActive %}
+
+                            <span class="admin-status-inactive">
+                                Inactif
+                            </span>
+
+                        {% elseif not selectedUser.isVerified %}
+
+                            <span class="admin-status-pending">
+                                En attente
+                            </span>
+
+                        {% else %}
+
+                            <span class="admin-status-active">
+                                Actif
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+                    <div class="admin-user-detail-row">
+
+                        <strong>Date d'inscription :</strong>
+
+                        <span>
+                            {{ selectedUser.createdAt
+                                ? selectedUser.createdAt|date('d/m/Y')
+                                : 'Non renseignée' }}
+                        </span>
+
+                    </div>
+
+                    {# Prevent administrators from changing their own role #}
+                    {% if app.user.id != selectedUser.id %}
+
+                        <div class="admin-user-detail-row">
+
+                            <strong>Gestion du rôle :</strong>
+
+                            <form
+                                method="post"
+                                action="{{ path(
+                                    'app_admin_user_role',
+                                    {id: selectedUser.id}
+                                ) }}"
+                                class="admin-user-role-form"
+                            >
+
+                                {# Protect the role modification form #}
+                                <input
+                                    type="hidden"
+                                    name="_token"
+                                    value="{{ csrf_token(
+                                        'user_role_' ~ selectedUser.id
+                                    ) }}"
+                                >
+
+                                {# Preserve current search filters #}
+                                {% for name, value in filters %}
+
+                                    <input
+                                        type="hidden"
+                                        name="{{ name }}"
+                                        value="{{ value }}"
+                                    >
+
+                                {% endfor %}
+
+                                <label
+                                    for="new-role"
+                                    class="visually-hidden"
+                                >
+                                    Nouveau rôle
+                                </label>
+
+                                {# Select the new user role #}
+                                <select id="new-role" name="new_role">
+
+                                    <option
+                                        value="ROLE_USER"
+                                        {{ 'ROLE_ADMIN' not in selectedUser.roles
+                                            ? 'selected'
+                                            : '' }}
+                                    >
+                                        Client
+                                    </option>
+
+                                    <option
+                                        value="ROLE_ADMIN"
+                                        {{ 'ROLE_ADMIN' in selectedUser.roles
+                                            ? 'selected'
+                                            : '' }}
+                                        {{ not selectedUser.isActive
+                                            or not selectedUser.isVerified
+                                            ? 'disabled'
+                                            : '' }}
+                                    >
+                                        Administrateur
+                                    </option>
+
+                                </select>
+
+                                <button
+                                    type="submit"
+                                    class="admin-user-role-button"
+                                >
+                                    Modifier le rôle
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    {% endif %}
+
+                    {# User learning activity: read-only #}
+                    <h3>Activité de formation</h3>
+
+                    <div class="admin-user-detail-row">
+
+                        <strong>Cursus achetés :</strong>
+
+                        <span>
+
+                            {% for cursus in purchasedCursus %}
+
+                                {{ cursus.title }}
+
+                                {% if not loop.last %}<br>{% endif %}
+
+                            {% else %}
+
+                                Aucun
+
+                            {% endfor %}
+
+                        </span>
+
+                    </div>
+
+                    <div class="admin-user-detail-row">
+
+                        <strong>Leçons achetées individuellement :</strong>
+
+                        <span>
+
+                            {% for lesson in purchasedLessons %}
+
+                                {{ lesson.title }}
+
+                                {% if not loop.last %}<br>{% endif %}
+
+                            {% else %}
+
+                                Aucune
+
+                            {% endfor %}
+
+                        </span>
+
+                    </div>
+
+                    <div class="admin-user-detail-row">
+
+                        <strong>Leçons validées :</strong>
+
+                        <span>{{ validatedLessons }}</span>
+
+                    </div>
+
+                    <div class="admin-user-detail-row">
+
+                        <strong>Certifications obtenues :</strong>
+
+                        <span>
+
+                            {% for certification in certifications %}
+
+                                {{ certification.theme.name }}
+
+                                {% if not loop.last %}<br>{% endif %}
+
+                            {% else %}
+
+                                Aucune
+
+                            {% endfor %}
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        {% endif %}
+
+    </section>
+
+{% endblock %}

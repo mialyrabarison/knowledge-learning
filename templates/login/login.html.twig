@@ -1,0 +1,72 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Connexion - Knowledge Learning{% endblock %}
+
+{% block body %}
+
+    {# Login page presentation #}
+    <section class="login-page">
+
+        <h2>Se connecter</h2>
+
+        {# Display a confirmation message after registration #}
+        {% for message in app.flashes('success') %}
+            <div class="login-success" role="status">
+                {{ message }}
+            </div>
+        {% endfor %}
+
+        {# Display authentication errors #}
+        {% if error %}
+            <div class="login-error" role="alert">
+                {{ error.messageKey|trans(error.messageData, 'security') }}
+            </div>
+        {% endif %}
+
+        {# Login authentication form #}
+        <form class="login-form" method="post" action="{{ path('app_login') }}">
+
+            <div class="form-group">
+                <label for="login-email">Adresse e-mail *</label>
+                <input
+                    type="email"
+                    id="login-email"
+                    name="email"
+                    value="{{ last_username }}"
+                    autocomplete="email"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="login-password">Mot de passe *</label>
+                <input
+                    type="password"
+                    id="login-password"
+                    name="password"
+                    autocomplete="current-password"
+                    required
+                >
+            </div>
+
+            {# CSRF protection #}
+            <input
+                type="hidden"
+                name="_csrf_token"
+                value="{{ csrf_token('authenticate') }}"
+            >
+
+            <button type="submit" class="login-button">
+                Se connecter
+            </button>
+
+        </form>
+
+        <p class="login-register-link">
+            Vous n'avez pas encore de compte ?
+            <a href="{{ path('app_registration') }}">S'inscrire</a>
+        </p>
+
+    </section>
+
+{% endblock %}

@@ -1,0 +1,315 @@
+/* =========================================
+   KNOWLEDGE LEARNING - TRAINING CATALOGUE
+   ========================================= */
+
+.formations-page {
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 30px 3% 45px;
+}
+
+.formations-intro {
+    margin-bottom: 25px;
+}
+
+/* Align the page title and cart button */
+.formations-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 5px;
+}
+
+.formations-intro h1 {
+    margin: 0;
+    font-size: 38px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.formations-intro p {
+    margin: 0;
+    font-size: 17px;
+}
+
+/* =========================================
+   SUCCESS AND ERROR MESSAGES
+   ========================================= */
+
+/* Common style for catalogue and cart messages */
+.formation-alert {
+    margin: 0 0 20px;
+    padding: 12px 18px;
+    border: 1px solid;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+/* Display successful operations in green */
+.formation-alert-success {
+    background-color: #edf7e8;
+    border-color: #82b864;
+    color: #34752b;
+}
+
+/* Display error messages in red */
+.formation-alert-error {
+    background-color: #fceaea;
+    border-color: #cd2c2e;
+    color: #cd2c2e;
+}
+
+/* =========================================
+   CART BUTTON
+   ========================================= */
+
+.cart-link {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 18px;
+    min-height: 44px;
+    border: 2px solid var(--color-secondary);
+    border-radius: 5px;
+    background-color: var(--color-background);
+    color: var(--color-secondary);
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.cart-link:hover {
+    background-color: var(--color-secondary);
+    color: var(--color-background);
+}
+
+.cart-icon {
+    font-size: 23px;
+    line-height: 1;
+}
+
+/* =========================================
+   TRAINING THEMES
+   ========================================= */
+
+.formation-theme {
+    margin-bottom: 22px;
+}
+
+.theme-title {
+    margin: 0 0 8px;
+    padding: 5px 12px;
+    border: 2px solid var(--color-secondary);
+    border-radius: 5px;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.cursus-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.cursus-card {
+    min-width: 0;
+    padding: 12px 18px;
+    border: 2px solid var(--color-secondary);
+    border-radius: 5px;
+}
+
+/* =========================================
+   CURSUS INFORMATION
+   ========================================= */
+
+.cursus-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--color-secondary);
+}
+
+.cursus-information {
+    min-width: 0;
+    flex: 1;
+}
+
+.cursus-information h3 {
+    margin: 0 0 3px;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.cursus-price {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.4;
+}
+
+.cursus-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+/* =========================================
+   CURSUS LESSONS
+   ========================================= */
+
+.cursus-lessons {
+    padding-top: 6px;
+}
+
+.cursus-lessons h4 {
+    margin: 0 0 3px;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.lessons-list {
+    margin: 0;
+    padding-left: 25px;
+}
+
+.lesson-item {
+    display: list-item;
+    position: relative;
+    padding: 3px 115px 3px 0;
+    min-height: 32px;
+}
+
+.lesson-information {
+    font-size: 15px;
+    line-height: 1.4;
+}
+
+.lesson-item .add-to-cart-button {
+    position: absolute;
+    top: 2px;
+    right: 0;
+}
+
+/* =========================================
+   ACTION BUTTONS
+   ========================================= */
+
+.detail-button,
+.add-to-cart-button {
+    min-height: 30px;
+    padding: 4px 12px;
+    border: 2px solid var(--color-secondary);
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.3;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.detail-button {
+    background-color: var(--color-background);
+    color: var(--color-secondary);
+}
+
+/* Shared style for all add-to-cart buttons */
+.add-to-cart-button {
+    background-color: var(--color-primary);
+    color: var(--color-background);
+    font-weight: 700;
+}
+
+.detail-button:hover {
+    background-color: var(--color-secondary);
+    color: var(--color-background);
+}
+
+.add-to-cart-button:hover {
+    background-color: var(--color-secondary);
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+   ========================================= */
+
+@media (max-width: 900px) {
+
+    .cursus-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cursus-header {
+        flex-wrap: wrap;
+    }
+
+    .cursus-actions {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .formations-page {
+        padding: 25px 5% 35px;
+    }
+
+    .formations-title-row {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .formations-intro h1 {
+        font-size: 30px;
+    }
+
+    .formations-intro p {
+        font-size: 15px;
+    }
+
+    .cart-link {
+        font-size: 14px;
+        padding: 8px 12px;
+    }
+
+    .cart-icon {
+        font-size: 21px;
+    }
+
+    .theme-title {
+        font-size: 21px;
+    }
+
+    .cursus-card {
+        padding: 12px;
+    }
+
+    .cursus-information h3 {
+        font-size: 18px;
+    }
+
+    .cursus-price,
+    .cursus-lessons h4 {
+        font-size: 15px;
+    }
+
+    .lesson-information {
+        font-size: 14px;
+    }
+
+    .detail-button,
+    .add-to-cart-button {
+        font-size: 13px;
+        padding: 4px 9px;
+    }
+}

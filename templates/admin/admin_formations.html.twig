@@ -1,0 +1,274 @@
+{% extends 'admin/base_admin.html.twig' %}
+
+{% block title %}Gestion des formations - Knowledge Learning{% endblock %}
+
+{% block body %}
+
+    <section class="admin-formations-page">
+
+        <h1>Gestion des formations</h1>
+
+        <p class="admin-formations-intro">
+            Gérez les thèmes, les cursus et les leçons
+            de la plateforme Knowledge Learning.
+        </p>
+
+        {# Display success messages #}
+        {% for message in app.flashes('success') %}
+            <div class="admin-alert admin-alert-success" role="status">
+                {{ message }}
+            </div>
+        {% endfor %}
+
+        {# Display error messages #}
+        {% for message in app.flashes('error') %}
+            <div class="admin-alert admin-alert-error" role="alert">
+                {{ message }}
+            </div>
+        {% endfor %}
+
+        {# Theme management #}
+        <section class="admin-training-section">
+
+            <div class="admin-section-header">
+                <h2>Thèmes</h2>
+
+                <a
+                    href="{{ path('app_admin_theme_new') }}"
+                    class="admin-add-button"
+                >
+                    + Ajouter un thème
+                </a>
+            </div>
+
+            <div class="admin-training-table-wrapper">
+
+                <table class="admin-training-table">
+
+                    <thead>
+                        <tr>
+                            <th scope="col">Nom du thème</th>
+                            <th scope="col">Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for theme in themes %}
+                            <tr>
+                                <td>{{ theme.name }}</td>
+
+                                <td class="admin-table-actions">
+
+                                    {# Edit the selected theme #}
+                                    <a
+                                        href="{{ path('app_admin_theme_edit', {'id': theme.id}) }}"
+                                        class="admin-edit-button"
+                                    >
+                                        Modifier
+                                    </a>
+
+                                    {# Secure theme deletion form #}
+                                    <form
+                                        method="post"
+                                        action="{{ path('app_admin_theme_delete', {'id': theme.id}) }}"
+                                        class="admin-delete-form"
+                                        onsubmit="return confirm('Voulez-vous vraiment supprimer ce thème ?');"
+                                    >
+                                        <input
+                                            type="hidden"
+                                            name="_token"
+                                            value="{{ csrf_token('delete_theme_' ~ theme.id) }}"
+                                        >
+
+                                        <button
+                                            type="submit"
+                                            class="admin-delete-button"
+                                        >
+                                            Supprimer
+                                        </button>
+                                    </form>
+
+                                </td>
+                            </tr>
+                        {% else %}
+                            <tr>
+                                <td colspan="2">
+                                    Aucun thème enregistré.
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        {# Cursus management #}
+        <section class="admin-training-section">
+
+            <div class="admin-section-header">
+                <h2>Cursus</h2>
+
+                <a
+                    href="{{ path('app_admin_cursus_new') }}"
+                    class="admin-add-button"
+                >
+                    + Ajouter un cursus
+                </a>
+            </div>
+
+            <div class="admin-training-table-wrapper">
+
+                <table class="admin-training-table">
+
+                    <thead>
+                        <tr>
+                            <th scope="col">Thème</th>
+                            <th scope="col">Nom du cursus</th>
+                            <th scope="col">Prix</th>
+                            <th scope="col">Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for cursus in cursusList %}
+                            <tr>
+                                <td>{{ cursus.theme.name }}</td>
+                                <td>{{ cursus.title }}</td>
+                                <td>{{ cursus.price|number_format(2, ',', ' ') }} €</td>
+
+                                <td class="admin-table-actions">
+
+                                    {# Edit the selected cursus #}
+                                    <a
+                                        href="{{ path('app_admin_cursus_edit', {'id': cursus.id}) }}"
+                                        class="admin-edit-button"
+                                    >
+                                        Modifier
+                                    </a>
+
+                                    {# Secure cursus deletion form #}
+                                    <form
+                                        method="post"
+                                        action="{{ path('app_admin_cursus_delete', {'id': cursus.id}) }}"
+                                        class="admin-delete-form"
+                                        onsubmit="return confirm('Voulez-vous vraiment supprimer ce cursus ?');"
+                                    >
+                                        <input
+                                            type="hidden"
+                                            name="_token"
+                                            value="{{ csrf_token('delete_cursus_' ~ cursus.id) }}"
+                                        >
+
+                                        <button
+                                            type="submit"
+                                            class="admin-delete-button"
+                                        >
+                                            Supprimer
+                                        </button>
+                                    </form>
+
+                                </td>
+                            </tr>
+                        {% else %}
+                            <tr>
+                                <td colspan="4">
+                                    Aucun cursus enregistré.
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        {# Lesson management #}
+        <section class="admin-training-section">
+
+            <div class="admin-section-header">
+                <h2>Leçons</h2>
+
+                <a
+                    href="{{ path('app_admin_lesson_new') }}"
+                    class="admin-add-button"
+                >
+                    + Ajouter une leçon
+                </a>
+            </div>
+
+            <div class="admin-training-table-wrapper">
+
+                <table class="admin-training-table">
+
+                    <thead>
+                        <tr>
+                            <th scope="col">Cursus</th>
+                            <th scope="col">Nom de la leçon</th>
+                            <th scope="col">Prix</th>
+                            <th scope="col">Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for lesson in lessons %}
+                            <tr>
+                                <td>{{ lesson.cursus.title }}</td>
+                                <td>{{ lesson.title }}</td>
+                                <td>{{ lesson.price|number_format(2, ',', ' ') }} €</td>
+
+                                <td class="admin-table-actions">
+
+                                    {# Edit the selected lesson #}
+                                    <a
+                                        href="{{ path('app_admin_lesson_edit', {'id': lesson.id}) }}"
+                                        class="admin-edit-button"
+                                    >
+                                        Modifier
+                                    </a>
+
+                                    {# Secure lesson deletion form #}
+                                    <form
+                                        method="post"
+                                        action="{{ path('app_admin_lesson_delete', {'id': lesson.id}) }}"
+                                        class="admin-delete-form"
+                                        onsubmit="return confirm('Voulez-vous vraiment supprimer cette leçon ?');"
+                                    >
+                                        <input
+                                            type="hidden"
+                                            name="_token"
+                                            value="{{ csrf_token('delete_lesson_' ~ lesson.id) }}"
+                                        >
+
+                                        <button
+                                            type="submit"
+                                            class="admin-delete-button"
+                                        >
+                                            Supprimer
+                                        </button>
+                                    </form>
+
+                                </td>
+                            </tr>
+                        {% else %}
+                            <tr>
+                                <td colspan="4">
+                                    Aucune leçon enregistrée.
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </section>
+
+{% endblock %}

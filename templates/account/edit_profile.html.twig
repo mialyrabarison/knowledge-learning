@@ -1,0 +1,78 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    Modifier mes informations - Knowledge Learning
+{% endblock %}
+
+{% block body %}
+
+    <section class="account-page">
+
+        <h1>Modifier mes informations</h1>
+
+        <p class="account-intro">
+            Modifiez vos informations personnelles.
+        </p>
+
+        <section class="account-card">
+
+            <h2>Mes informations personnelles</h2>
+
+            {# Start the secure profile editing form #}
+            {{ form_start(form) }}
+
+                {# Display global form errors #}
+                {{ form_errors(form) }}
+
+                {# Display the editable full name field #}
+                <div class="account-field">
+
+                    {{ form_label(form.fullName) }}
+
+                    <div>
+
+                        {{ form_widget(form.fullName) }}
+
+                        {{ form_errors(form.fullName) }}
+
+                    </div>
+
+                </div>
+
+                {# Display the read-only email address #}
+                <div class="account-field">
+
+                    <span class="account-label">
+                        Adresse e-mail
+                    </span>
+
+                    <span class="account-value">
+                        {{ account.email }}
+                    </span>
+
+                </div>
+
+                <p>
+                    Votre adresse e-mail ne peut pas être modifiée.
+                </p>
+
+                {# Submit the profile changes #}
+                <button
+                    type="submit"
+                    class="account-password-button"
+                >
+                    Enregistrer les modifications
+                </button>
+
+                {# Return to the account page without saving #}
+                <a href="{{ path('app_account') }}">
+                    Annuler
+                </a>
+
+            {{ form_end(form) }}
+
+        </section>
+
+    </section>
+
+{% endblock %}

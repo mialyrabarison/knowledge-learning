@@ -1,0 +1,337 @@
+
+/* =========================================
+   KNOWLEDGE LEARNING - ADMIN PURCHASES PAGE
+   ========================================= */
+
+.admin-purchases-page {
+    width: 100%;
+}
+
+/* Page heading */
+.admin-purchases-page h1 {
+    margin: 0 0 10px;
+    font-size: 36px;
+    line-height: 1.3;
+}
+
+.admin-purchases-intro {
+    margin: 0 0 35px;
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   PURCHASE STATISTICS AND PERIOD
+   ========================================= */
+
+.admin-purchases-overview {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.6fr;
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.admin-purchase-stat-card,
+.admin-purchases-period {
+    min-width: 0;
+    padding: 20px;
+    border: 2px solid #384050;
+    border-radius: 8px;
+    background-color: #ffffff;
+}
+
+.admin-purchase-stat-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.admin-purchase-stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 55px;
+    height: 55px;
+    border: 1px solid #00497c;
+    border-radius: 8px;
+    color: #00497c;
+    font-size: 27px;
+}
+
+.admin-purchase-stat-card h2,
+.admin-purchases-period h2 {
+    margin: 0 0 10px;
+    font-size: 18px;
+    line-height: 1.4;
+}
+
+.admin-purchase-stat-card strong {
+    font-size: 30px;
+    line-height: 1.2;
+}
+
+/* Date filters */
+.admin-period-fields {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.admin-period-fields label {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.admin-period-fields input {
+    min-width: 0;
+    width: 140px;
+    min-height: 38px;
+    padding: 7px;
+    border: 1px solid #384050;
+    border-radius: 5px;
+    background-color: #ffffff;
+    color: #384050;
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.admin-purchases-filter-button {
+    min-height: 38px;
+    padding: 7px 14px;
+    border: 2px solid #00497c;
+    border-radius: 5px;
+    background-color: #0074c7;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* =========================================
+   PURCHASE SEARCH
+   ========================================= */
+
+.admin-purchases-search {
+    display: flex;
+    align-items: end;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-bottom: 30px;
+    padding: 20px;
+    border: 2px solid #384050;
+    border-radius: 8px;
+    background-color: #ffffff;
+}
+
+.admin-purchases-user-filter,
+.admin-purchases-email-search {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.admin-purchases-user-filter label,
+.admin-purchases-email-search label {
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.admin-purchases-user-filter select,
+.admin-purchases-email-search input {
+    min-height: 42px;
+    padding: 9px 12px;
+    border: 1px solid #384050;
+    border-radius: 5px;
+    background-color: #ffffff;
+    color: #384050;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.admin-purchases-user-filter select {
+    min-width: 200px;
+}
+
+.admin-purchases-email-search {
+    flex: 1;
+    min-width: 220px;
+}
+
+.admin-purchases-search-button {
+    min-height: 42px;
+    padding: 9px 20px;
+    border: 2px solid #00497c;
+    border-radius: 5px;
+    background-color: #0074c7;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+/* =========================================
+   PURCHASES TABLE
+   ========================================= */
+
+.admin-purchases-section {
+    margin-bottom: 25px;
+    border: 2px solid #384050;
+    border-radius: 8px;
+    background-color: #ffffff;
+    overflow: hidden;
+}
+
+.admin-purchases-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.admin-purchases-page .admin-purchases-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 14px;
+}
+
+.admin-purchases-page .admin-purchases-table th,
+.admin-purchases-page .admin-purchases-table td {
+    padding: 14px 12px;
+    border-bottom: 1px solid #384050;
+    vertical-align: middle;
+}
+
+.admin-purchases-page .admin-purchases-table th {
+    background-color: #f1f8fc;
+    font-weight: bold;
+}
+
+.admin-purchases-page .admin-purchases-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Payment status */
+.admin-purchase-status {
+    display: inline-block;
+    padding: 5px 10px;
+    border: 1px solid #00497c;
+    border-radius: 5px;
+    background-color: #f1f8fc;
+    color: #00497c;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* Purchase details button */
+.admin-purchase-view-button {
+    min-height: 36px;
+    padding: 6px 16px;
+    border: 2px solid #00497c;
+    border-radius: 5px;
+    background-color: #ffffff;
+    color: #00497c;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* =========================================
+   INFORMATION NOTE
+   ========================================= */
+
+.admin-purchases-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px 20px;
+    border: 1px solid #00497c;
+    border-radius: 6px;
+    background-color: #f1f8fc;
+    color: #384050;
+}
+
+.admin-purchases-info-icon {
+    font-size: 22px;
+    line-height: 1;
+}
+
+.admin-purchases-info p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* Keep presentation controls in official colors */
+.admin-purchases-page button:disabled,
+.admin-purchases-page input:disabled,
+.admin-purchases-page select:disabled {
+    opacity: 1;
+    cursor: not-allowed;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+   ========================================= */
+
+@media (max-width: 1200px) {
+    .admin-purchases-overview {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .admin-purchases-period {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 900px) {
+    .admin-purchases-page h1 {
+        font-size: 30px;
+    }
+
+    .admin-purchases-intro {
+        font-size: 15px;
+    }
+
+    .admin-purchases-page .admin-purchases-table {
+        min-width: 950px;
+    }
+}
+
+@media (max-width: 600px) {
+    .admin-purchases-overview {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-purchases-period {
+        grid-column: auto;
+    }
+
+    .admin-purchases-search {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 15px;
+    }
+
+    .admin-purchases-user-filter select,
+    .admin-purchases-email-search input,
+    .admin-purchases-search-button {
+        width: 100%;
+    }
+
+    .admin-purchases-email-search {
+        min-width: 0;
+    }
+
+    .admin-purchase-stat-card strong {
+        font-size: 26px;
+    }
+
+    .admin-period-fields input {
+        flex: 1;
+    }
+
+    .admin-purchases-info {
+        padding: 12px;
+    }
+}

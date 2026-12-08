@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <title>
+            {% block title %}Administration - Knowledge Learning{% endblock %}
+        </title>
+
+        <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}?v=2">
+
+        {% block stylesheets %}{% endblock %}
+
+        {% block javascripts %}
+            {% block importmap %}
+                {{ importmap('app') }}
+            {% endblock %}
+        {% endblock %}
+    </head>
+
+    <body class="admin-layout">
+
+        {# Shared administration header #}
+        <header class="admin-header">
+
+            <div class="admin-brand">
+                <img
+                    src="{{ asset('images/logo.jpg') }}"
+                    alt="Logo Knowledge Learning"
+                    class="admin-logo"
+                >
+
+                <div class="admin-brand-text">
+                    <span class="admin-brand-name">KNOWLEDGE LEARNING</span>
+                    <span class="admin-brand-subtitle">
+                        Développez vos compétences
+                    </span>
+                </div>
+            </div>
+
+            <div class="admin-header-actions">
+
+                <span class="admin-user">
+                    Administrateur
+                </span>
+
+                {# Open the public website in a new tab #}
+                <a
+                    href="{{ path('app_view_site') }}"
+                    class="admin-view-site"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    ↗ Voir le site
+                </a>
+
+                {# Log out the administrator using Symfony Security #}
+                <a href="{{ path('app_logout') }}" class="admin-logout">
+                    Déconnexion
+                </a>
+
+            </div>
+
+        </header>
+
+        <div class="admin-container">
+
+            {# Shared administration sidebar #}
+            <aside class="admin-sidebar">
+
+                <h2>Espace Administrateur</h2>
+
+                {% set currentRoute = app.request.attributes.get('_route') %}
+
+                <nav aria-label="Navigation administrateur">
+
+                    <a
+                        href="{{ path('app_admin_dashboard') }}"
+                        class="{{ currentRoute == 'app_admin_dashboard' ? 'active' : '' }}"
+                    >
+                        Tableau de bord
+                    </a>
+
+                    <a
+                        href="{{ path('app_admin_formations') }}"
+                        class="{{ currentRoute == 'app_admin_formations' ? 'active' : '' }}"
+                    >
+                        Formations
+                    </a>
+
+                    <a
+                        href="{{ path('app_admin_users') }}"
+                        class="{{ currentRoute == 'app_admin_users' ? 'active' : '' }}"
+                    >
+                        Utilisateurs
+                    </a>
+
+                    {# Open the purchases administration page #}
+                    <a
+                        href="{{ path('app_admin_purchases') }}"
+                        class="{{ currentRoute == 'app_admin_purchases' ? 'active' : '' }}"
+                    >
+                        Achats
+                    </a>
+
+                </nav>
+
+            </aside>
+
+            {# Content specific to each administration page #}
+            <main class="admin-main">
+                {% block body %}{% endblock %}
+            </main>
+
+        </div>
+
+        {# Shared administration footer #}
+        <footer class="admin-footer">
+
+            <div class="admin-footer-contact">
+                <h3>Contactez-nous</h3>
+                <p>☎ +228 90 12 34 56</p>
+                <p>✉ contact@knowledge-learning.com</p>
+            </div>
+
+            <div class="admin-footer-location">
+                <p>📍 Lomé, Togo</p>
+            </div>
+
+            <div class="admin-footer-legal">
+                <div class="admin-footer-links">
+                    <a href="#">Mentions légales</a>
+                    <span>|</span>
+                    <a href="#">Politique de confidentialité</a>
+                </div>
+
+                <p>© 2026 Knowledge Learning – Tous droits réservés.</p>
+            </div>
+
+        </footer>
+
+    </body>
+</html>

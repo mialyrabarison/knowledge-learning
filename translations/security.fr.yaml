@@ -1,0 +1,2 @@
+# Custom authentication error messages.
+'Invalid credentials.': 'Adresse e-mail ou mot de passe incorrect.'

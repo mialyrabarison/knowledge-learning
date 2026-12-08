@@ -1,0 +1,77 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil - Knowledge Learning{% endblock %}
+
+{% block body %}
+
+    {# Authenticated user homepage #}
+    <section class="member-home">
+
+        {# Welcome section #}
+        <div class="member-hero">
+
+            <div class="member-hero-text">
+
+                {# Display the authenticated user's full name #}
+                <h2>Bienvenue, {{ app.user.fullName }} !</h2>
+
+                <p>
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit,
+                    sed do eiusmod tempor incididunt ut labore et dolore
+                    magna aliqua.
+                </p>
+
+            </div>
+
+            <div class="member-hero-image">
+
+                <img
+                    src="{{ asset('images/visitor.png') }}"
+                    alt="Formation en ligne sur Knowledge Learning"
+                >
+
+            </div>
+
+        </div>
+
+        {# Learning sections #}
+        <div class="member-home-sections">
+
+            <article class="member-home-section">
+
+                <h3>Nos formations</h3>
+
+                <p>
+                    Découvrez nos thèmes et cursus
+                    pour développer vos compétences.
+                </p>
+
+            </article>
+
+            <article class="member-home-section">
+
+                <h3>Mes formations</h3>
+
+                <p>
+                    Accédez aux formations que vous
+                    avez achetées et suivez vos leçons.
+                </p>
+
+            </article>
+
+            <article class="member-home-section">
+
+                <h3>Mes certificats</h3>
+
+                <p>
+                    Consultez et téléchargez vos
+                    certificats obtenus.
+                </p>
+
+            </article>
+
+        </div>
+
+    </section>
+
+{% endblock %}

@@ -1,0 +1,86 @@
+{% extends 'base.html.twig' %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('styles/visitor.css') }}">
+{% endblock %}
+
+{% block title %}Accueil - Knowledge Learning{% endblock %}
+
+{% block body %}
+
+    {# Visitor homepage introduction #}
+    <section class="visitor-hero">
+
+        <div class="visitor-hero-text">
+            <h2>La plateforme de formation en ligne pour tous</h2>
+
+            <p>
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                Sed do eiusmod tempor incididunt ut labore et dolore
+                magna aliqua. Ut enim ad minim veniam, quis nostrud
+                exercitation ullamco laboris nisi ut aliquip ex ea
+                commodo consequat.
+            </p>
+        </div>
+
+        {# Display the visitor homepage image #}
+        <div class="visitor-hero-image">
+            <img
+                src="{{ asset('images/visitor.png') }}"
+                alt="Apprentissage en ligne : informatique, musique, jardinage et cuisine"
+            >
+        </div>
+
+    </section>
+
+    {# Main features of Knowledge Learning #}
+    <section
+        class="visitor-features"
+        aria-label="Présentation des formations"
+    >
+
+        <article class="visitor-feature">
+            <h3>Des formations variées</h3>
+            <p>
+                Découvrez un large choix de thèmes
+                et de cursus adaptés à vos besoins
+                et à votre rythme.
+            </p>
+
+            {# Display available themes dynamically #}
+            {% if themes is not empty %}
+                <p>
+                    <strong>Nos thèmes :</strong>
+
+                    {% for theme in themes %}
+                        {{ theme.name }}{% if not loop.last %}, {% endif %}
+                    {% endfor %}
+                </p>
+            {% else %}
+                <p>Aucun thème disponible pour le moment.</p>
+            {% endif %}
+
+        </article>
+
+        <article class="visitor-feature">
+            <h3>Des leçons en ligne</h3>
+            <p>
+                Accédez à des cours clairs et pratiques,
+                avec des supports interactifs
+                (fiches de cours, vidéos).
+            </p>
+        </article>
+
+        <article class="visitor-feature">
+            <h3>Une certification</h3>
+            <p>
+                Validez vos acquis en complétant
+                toutes les leçons d'un thème et obtenez
+                votre certification Knowledge Learning.
+            </p>
+        </article>
+
+    </section>
+
+{% endblock %}

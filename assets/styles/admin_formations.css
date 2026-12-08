@@ -1,0 +1,343 @@
+/* =========================================
+   KNOWLEDGE LEARNING - ADMIN FORMATIONS
+   ========================================= */
+
+.admin-formations-page {
+    width: 100%;
+}
+
+/* Page heading */
+.admin-formations-page h1 {
+    margin: 0 0 10px;
+    font-size: 36px;
+    line-height: 1.3;
+}
+
+.admin-formations-intro {
+    margin: 0 0 35px;
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+/* Training management sections */
+.admin-training-section {
+    margin-bottom: 35px;
+    border: 2px solid #384050;
+    border-radius: 8px;
+    background-color: #ffffff;
+    overflow: hidden;
+}
+
+/* Section title and add button */
+.admin-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 15px 20px;
+    border-bottom: 2px solid #384050;
+    background-color: #f1f8fc;
+}
+
+.admin-section-header h2 {
+    margin: 0;
+    font-size: 24px;
+}
+
+/* Shared action button layout */
+.admin-add-button,
+.admin-edit-button,
+.admin-delete-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    text-decoration: none;
+    line-height: 1.4;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+/* Add and save buttons */
+.admin-add-button {
+    min-height: 40px;
+    padding: 8px 18px;
+    border: 2px solid #00497c;
+    border-radius: 6px;
+    background-color: #0074c7;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.admin-add-button:not(:disabled):hover {
+    background-color: #00497c;
+    color: #ffffff;
+}
+
+/* Table container */
+.admin-training-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+/* Training tables */
+.admin-training-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 15px;
+}
+
+.admin-training-table th,
+.admin-training-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid #384050;
+    vertical-align: middle;
+}
+
+.admin-training-table th {
+    background-color: #f1f8fc;
+    font-weight: bold;
+}
+
+.admin-training-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Edit and delete actions */
+.admin-table-actions {
+    white-space: nowrap;
+}
+
+.admin-edit-button,
+.admin-delete-button {
+    min-height: 35px;
+    margin: 3px;
+    padding: 6px 12px;
+    border: 1px solid #384050;
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* Edit and cancel buttons */
+.admin-edit-button {
+    background-color: #f1f8fc;
+    color: #00497c;
+}
+
+.admin-edit-button:not(:disabled):hover {
+    background-color: #dceef8;
+    color: #00497c;
+}
+
+/* Delete button using the official color palette */
+.admin-delete-button {
+    background-color: #ffffff;
+    color: #cd2c2e;
+    border: 1px solid #cd2c2e;
+}
+
+.admin-delete-button:not(:disabled):hover {
+    background-color: #cd2c2e;
+    color: #ffffff;
+}
+
+/* Keep the deletion form aligned with the edit button */
+.admin-delete-form {
+    display: inline-block;
+    margin: 0;
+    padding: 0;
+    vertical-align: middle;
+}
+
+/* Keep official colors on disabled buttons */
+.admin-training-section button:disabled {
+    opacity: 1;
+    cursor: not-allowed;
+}
+
+/* =========================================
+   ADMIN TRAINING FORMS
+   ========================================= */
+
+/* Form container */
+.admin-training-section > form:not(.admin-delete-form) {
+    width: 100%;
+    max-width: 750px;
+    padding: 25px;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+/* Form fields */
+.admin-form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 22px;
+}
+
+/* Form labels */
+.admin-form-field label {
+    font-size: 16px;
+    font-weight: bold;
+    color: #384050;
+}
+
+/* Text inputs, number inputs and selection fields */
+.admin-form-field input:not([type="hidden"]),
+.admin-form-field select,
+.admin-form-field textarea {
+    width: 100%;
+    min-height: 45px;
+    padding: 10px 12px;
+    border: 1px solid #384050;
+    border-radius: 6px;
+    background-color: #ffffff;
+    color: #384050;
+    font-family: inherit;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+/* Textarea for lesson content */
+.admin-form-field textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+/* Input placeholder */
+.admin-form-field input::placeholder,
+.admin-form-field textarea::placeholder {
+    color: #777777;
+}
+
+/* Input focus */
+.admin-form-field input:focus,
+.admin-form-field select:focus,
+.admin-form-field textarea:focus {
+    outline: 2px solid #0074c7;
+    outline-offset: 1px;
+    border-color: #0074c7;
+}
+
+/* Invalid form fields */
+.admin-form-field input[aria-invalid="true"],
+.admin-form-field select[aria-invalid="true"],
+.admin-form-field textarea[aria-invalid="true"] {
+    border-color: #cd2c2e;
+}
+
+/* Form validation errors */
+.admin-training-section > form > ul,
+.admin-form-field ul {
+    margin: 0 0 10px;
+    padding-left: 20px;
+    color: #cd2c2e;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* Form action buttons */
+.admin-form-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.admin-form-actions .admin-add-button,
+.admin-form-actions .admin-edit-button {
+    min-height: 42px;
+    margin: 0;
+    padding: 10px 20px;
+}
+
+/* =========================================
+   ADMIN NOTIFICATION MESSAGES
+   ========================================= */
+
+/* Shared notification layout */
+.admin-alert {
+    margin: 0 0 20px;
+    padding: 14px 18px;
+    border: 1px solid;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: bold;
+    line-height: 1.5;
+}
+
+/* Success notification */
+.admin-alert-success {
+    background-color: #eaf7ee;
+    border-color: #27833f;
+    color: #216b34;
+}
+
+/* Error notification */
+.admin-alert-error {
+    background-color: #fff0f0;
+    border-color: #cd2c2e;
+    color: #cd2c2e;
+}
+
+/* Keyboard navigation accessibility */
+.admin-add-button:focus-visible,
+.admin-edit-button:focus-visible,
+.admin-delete-button:focus-visible {
+    outline: 2px solid #0074c7;
+    outline-offset: 3px;
+}
+
+/* =========================================
+   RESPONSIVE LAYOUT
+   ========================================= */
+
+@media (max-width: 900px) {
+    .admin-formations-page h1 {
+        font-size: 30px;
+    }
+
+    .admin-formations-intro {
+        font-size: 15px;
+    }
+
+    .admin-section-header h2 {
+        font-size: 21px;
+    }
+
+    .admin-training-table {
+        min-width: 650px;
+    }
+}
+
+@media (max-width: 550px) {
+    .admin-section-header {
+        padding: 12px;
+    }
+
+    .admin-add-button {
+        width: 100%;
+    }
+
+    .admin-training-section > form:not(.admin-delete-form) {
+        padding: 15px;
+    }
+
+    .admin-form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .admin-form-actions .admin-add-button,
+    .admin-form-actions .admin-edit-button {
+        width: 100%;
+    }
+}

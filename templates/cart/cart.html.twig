@@ -1,0 +1,161 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon panier - Knowledge Learning{% endblock %}
+
+{% block body %}
+
+    <section class="cart-page">
+
+        <h1>Mon panier</h1>
+
+        <p class="cart-intro">
+            Retrouvez les formations que vous avez sélectionnées.
+        </p>
+
+        {# Display success messages #}
+        {% for message in app.flashes('success') %}
+            <div class="formation-alert formation-alert-success" role="status">
+                {{ message }}
+            </div>
+        {% endfor %}
+
+        {# Display error messages #}
+        {% for message in app.flashes('error') %}
+            <div class="formation-alert formation-alert-error" role="alert">
+                {{ message }}
+            </div>
+        {% endfor %}
+
+        {# Display the customer's cart items #}
+        <div class="cart-table-wrapper">
+
+            <table class="cart-table">
+
+                <thead>
+                    <tr>
+                        <th scope="col">Formation</th>
+                        <th scope="col">Prix</th>
+                        <th scope="col">Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for item in cartItems %}
+
+                        <tr>
+
+                            <td>
+                                <div class="cart-item-name">
+                                    {{ item.type }} : {{ item.title }}
+                                </div>
+
+                                <span class="cart-item-theme">
+                                    Thème : {{ item.theme }}
+                                </span>
+                            </td>
+
+                            <td class="cart-price">
+                                {{ item.price|number_format(2, ',', ' ') }} €
+                            </td>
+
+                            <td class="cart-action">
+
+                                {# Remove an item using a secure POST request #}
+                                <form
+                                    method="post"
+                                    action="{{ path('app_cart_remove', {
+                                        'type': item.typeKey,
+                                        'id': item.id
+                                    }) }}"
+                                >
+
+                                    <input
+                                        type="hidden"
+                                        name="_token"
+                                        value="{{ csrf_token(
+                                            'remove_' ~ item.typeKey ~ '_' ~ item.id
+                                        ) }}"
+                                    >
+
+                                    <button
+                                        type="submit"
+                                        class="remove-button"
+                                        aria-label="Supprimer {{ item.title }} du panier"
+                                    >
+                                        Supprimer
+                                    </button>
+
+                                </form>
+
+                            </td>
+
+                        </tr>
+
+                    {% else %}
+
+                        <tr>
+                            <td colspan="3" class="cart-empty">
+                                Votre panier est vide.
+                            </td>
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {# Display the total calculated by the cart service #}
+        <div class="cart-total">
+
+            <span>Total du panier :</span>
+
+            <strong>
+                {{ cartTotal|number_format(2, ',', ' ') }} €
+            </strong>
+
+        </div>
+
+        {# Shopping and checkout actions #}
+        <div class="cart-buttons">
+
+            <a
+                href="{{ path('app_formations') }}"
+                class="continue-button"
+            >
+                Continuer mes achats
+            </a>
+
+            {# Start a secure Stripe Checkout session #}
+            <form
+                method="post"
+                action="{{ path('app_payment_checkout') }}"
+                data-turbo="false"
+            >
+
+                {# Protect the checkout request against CSRF attacks #}
+                <input
+                    type="hidden"
+                    name="_token"
+                    value="{{ csrf_token('payment_checkout') }}"
+                >
+
+                {# Disable checkout when the cart is empty #}
+                <button
+                    type="submit"
+                    class="checkout-button"
+                    {% if cartItems is empty %}disabled{% endif %}
+                >
+                    Passer au paiement
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+{% endblock %}

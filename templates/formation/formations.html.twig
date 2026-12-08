@@ -1,0 +1,191 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nos formations - Knowledge Learning{% endblock %}
+
+{% block body %}
+
+    <section class="formations-page">
+
+        <header class="formations-intro">
+
+            <div class="formations-title-row">
+
+                <h1>Nos formations</h1>
+
+                {# Open the shopping cart page #}
+                <a href="{{ path('app_cart') }}"
+                   class="cart-link"
+                   aria-label="Voir mon panier">
+
+                    <span class="cart-icon"
+                          aria-hidden="true">🛒</span>
+
+                    <span>Voir mon panier</span>
+
+                </a>
+
+            </div>
+
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+
+        </header>
+
+        {# Display success messages #}
+        {% for message in app.flashes('success') %}
+
+            <div class="formation-alert formation-alert-success"
+                 role="status">
+                {{ message }}
+            </div>
+
+        {% endfor %}
+
+        {# Display error messages #}
+        {% for message in app.flashes('error') %}
+
+            <div class="formation-alert formation-alert-error"
+                 role="alert">
+                {{ message }}
+            </div>
+
+        {% endfor %}
+
+        {# Display all themes and their associated cursus #}
+        {% for theme in themes %}
+
+            <section class="formation-theme">
+
+                <h2 class="theme-title">
+                    Thème : {{ theme.name }}
+                </h2>
+
+                <div class="cursus-grid">
+
+                    {% for cursus in theme.cursus %}
+
+                        <article class="cursus-card">
+
+                            <div class="cursus-header">
+
+                                <div class="cursus-information">
+
+                                    <h3>Cursus : {{ cursus.title }}</h3>
+
+                                    <p class="cursus-price">
+                                        Prix du cursus :
+                                        <strong>
+                                            {{ cursus.price|number_format(2, ',', ' ') }} €
+                                        </strong>
+                                    </p>
+
+                                </div>
+
+                                <div class="cursus-actions">
+
+                                    {# Open the selected cursus details #}
+                                    <a href="{{ path('app_cursus_detail', {
+                                        'id': cursus.id
+                                    }) }}"
+                                       class="detail-button">
+
+                                        Voir le détail
+
+                                    </a>
+
+                                    {# Add the complete cursus to the cart #}
+                                    <form method="post"
+                                          action="{{ path('app_cart_add_cursus', {
+                                              'id': cursus.id
+                                          }) }}">
+
+                                        <input type="hidden"
+                                               name="_token"
+                                               value="{{ csrf_token(
+                                                   'add_cursus_' ~ cursus.id
+                                               ) }}">
+
+                                        <button type="submit"
+                                                class="add-to-cart-button">
+                                            Ajouter
+                                        </button>
+
+                                    </form>
+
+                                </div>
+
+                            </div>
+
+                            {# Display lessons belonging to the cursus #}
+                            <div class="cursus-lessons">
+
+                                <h4>Leçons :</h4>
+
+                                <ul class="lessons-list">
+
+                                    {% for lesson in cursus.lessons %}
+
+                                        <li class="lesson-item">
+
+                                            <span class="lesson-information">
+
+                                                Leçon {{ loop.index }} :
+                                                {{ lesson.title }} —
+
+                                                <strong>
+                                                    {{ lesson.price|number_format(2, ',', ' ') }} €
+                                                </strong>
+
+                                            </span>
+
+                                            {# Add an individual lesson to the cart #}
+                                            <form method="post"
+                                                  action="{{ path('app_cart_add_lesson', {
+                                                      'id': lesson.id
+                                                  }) }}">
+
+                                                <input type="hidden"
+                                                       name="_token"
+                                                       value="{{ csrf_token(
+                                                           'add_lesson_' ~ lesson.id
+                                                       ) }}">
+
+                                                <button type="submit"
+                                                        class="add-to-cart-button">
+                                                    Ajouter
+                                                </button>
+
+                                            </form>
+
+                                        </li>
+
+                                    {% else %}
+
+                                        <li>Aucune leçon disponible pour le moment.</li>
+
+                                    {% endfor %}
+
+                                </ul>
+
+                            </div>
+
+                        </article>
+
+                    {% else %}
+
+                        <p>Aucun cursus disponible pour ce thème.</p>
+
+                    {% endfor %}
+
+                </div>
+
+            </section>
+
+        {% else %}
+
+            <p>Aucune formation disponible pour le moment.</p>
+
+        {% endfor %}
+
+    </section>
+
+{% endblock %}

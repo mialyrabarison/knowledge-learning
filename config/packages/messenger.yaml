@@ -1,16 +1,18 @@
+
 framework:
     messenger:
         failure_transport: failed
 
         transports:
-            # https://symfony.com/doc/current/messenger.html#transport-configuration
+            # Asynchronous transport for background tasks.
             async:
                 dsn: '%env(MESSENGER_TRANSPORT_DSN)%'
                 retry_strategy:
                     max_retries: 3
                     multiplier: 2
+
+            # Transport for failed messages.
             failed: 'doctrine://default?queue_name=failed'
-            # sync: 'sync://'
 
         default_bus: messenger.bus.default
 
@@ -18,9 +20,12 @@ framework:
             messenger.bus.default: []
 
         routing:
-            Symfony\Component\Mailer\Messenger\SendEmailMessage: async
+            # Emails are sent immediately during development.
+            # Symfony Mailer is not routed to the async queue.
+
+            # Other messages can still be processed asynchronously.
             Symfony\Component\Notifier\Message\ChatMessage: async
             Symfony\Component\Notifier\Message\SmsMessage: async
 
-            # Route your messages to the transports
+            # Route application messages here when necessary.
             # 'App\Message\YourMessage': async

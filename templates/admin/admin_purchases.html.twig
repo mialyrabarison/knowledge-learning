@@ -1,0 +1,572 @@
+{% extends 'admin/base_admin.html.twig' %}
+
+{% block title %}Gestion des achats - Knowledge Learning{% endblock %}
+
+{% block body %}
+
+    {# Preserve current search and filter criteria #}
+    {% set filters = {
+        date_from: dateFrom,
+        date_to: dateTo,
+        user_filter: userFilter,
+        email: email
+    } %}
+
+    <section class="admin-purchases-page">
+
+        <h1>Gestion des achats</h1>
+
+        <p class="admin-purchases-intro">
+            Consulter tous les achats effectués sur la plateforme.
+        </p>
+
+        {# Display filter validation errors #}
+        {% for error in errors %}
+
+            <div class="formation-alert formation-alert-error"
+                 role="alert">
+                {{ error }}
+            </div>
+
+        {% endfor %}
+
+        {# Purchase statistics and date filter #}
+        <div class="admin-purchases-overview">
+
+            {# Number of completed purchases #}
+            <div class="admin-purchase-stat-card">
+
+                <span class="admin-purchase-stat-icon"
+                      aria-hidden="true">
+                    🛒
+                </span>
+
+                <div>
+                    <h2>Achats payés</h2>
+                    <strong>{{ paidCount }}</strong>
+                </div>
+
+            </div>
+
+            {# Total amount of completed purchases #}
+            <div class="admin-purchase-stat-card">
+
+                <span class="admin-purchase-stat-icon"
+                      aria-hidden="true">
+                    €
+                </span>
+
+                <div>
+
+                    <h2>Total des ventes</h2>
+
+                    <strong>
+                        {{ totalSales|number_format(2, ',', ' ') }} €
+                    </strong>
+
+                </div>
+
+            </div>
+
+            {# Filter purchases by date range #}
+            <div class="admin-purchases-period">
+
+                <h2>Période</h2>
+
+                <form
+                    method="get"
+                    action="{{ path('app_admin_purchases') }}"
+                    class="admin-period-fields"
+                >
+
+                    {# Preserve customer search criteria #}
+                    <input
+                        type="hidden"
+                        name="user_filter"
+                        value="{{ userFilter }}"
+                    >
+
+                    <input
+                        type="hidden"
+                        name="email"
+                        value="{{ email }}"
+                    >
+
+                    <label for="purchase-date-from">Du</label>
+
+                    <input
+                        type="date"
+                        id="purchase-date-from"
+                        name="date_from"
+                        value="{{ dateFrom }}"
+                    >
+
+                    <label for="purchase-date-to">Au</label>
+
+                    <input
+                        type="date"
+                        id="purchase-date-to"
+                        name="date_to"
+                        value="{{ dateTo }}"
+                    >
+
+                    <button
+                        type="submit"
+                        class="admin-purchases-filter-button"
+                    >
+                        Filtrer
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        {# Customer search and filtering #}
+        <section class="admin-purchases-search"
+                 aria-label="Recherche des achats">
+
+            <form
+                method="get"
+                action="{{ path('app_admin_purchases') }}"
+                style="display: contents;"
+            >
+
+                {# Preserve the selected date range #}
+                <input
+                    type="hidden"
+                    name="date_from"
+                    value="{{ dateFrom }}"
+                >
+
+                <input
+                    type="hidden"
+                    name="date_to"
+                    value="{{ dateTo }}"
+                >
+
+                {# Filter purchases by customer #}
+                <div class="admin-purchases-user-filter">
+
+                    <label for="purchase-user-filter">
+                        Afficher :
+                    </label>
+
+                    <select
+                        id="purchase-user-filter"
+                        name="user_filter"
+                    >
+
+                        <option
+                            value="0"
+                            {{ userFilter == 0 ? 'selected' : '' }}
+                        >
+                            Tous les utilisateurs
+                        </option>
+
+                        {% for customer in purchasingUsers %}
+
+                            <option
+                                value="{{ customer.id }}"
+                                {{ userFilter == customer.id
+                                    ? 'selected'
+                                    : '' }}
+                            >
+                                {{ customer.email }}
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+                {# Search purchases by customer email #}
+                <div class="admin-purchases-email-search">
+
+                    <label for="purchase-email">
+                        Rechercher par email :
+                    </label>
+
+                    <input
+                        type="search"
+                        id="purchase-email"
+                        name="email"
+                        value="{{ email }}"
+                        placeholder="Saisir une adresse email..."
+                    >
+
+                </div>
+
+                <button
+                    type="submit"
+                    class="admin-purchases-search-button"
+                >
+                    Rechercher
+                </button>
+
+            </form>
+
+        </section>
+
+        {# Reset all purchase filters #}
+        {% if dateFrom or dateTo or userFilter or email %}
+
+            <p>
+
+                <a href="{{ path('app_admin_purchases') }}">
+                    Afficher tous les achats
+                </a>
+
+            </p>
+
+        {% endif %}
+
+        {# Purchases overview table #}
+        <section class="admin-purchases-section"
+                 aria-label="Liste des achats">
+
+            <div class="admin-purchases-table-wrapper">
+
+                <table class="admin-purchases-table">
+
+                    <thead>
+
+                        <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">Client (Email)</th>
+                            <th scope="col">Achat (Formation / Leçon)</th>
+                            <th scope="col">Montant</th>
+                            <th scope="col">Statut</th>
+                            <th scope="col">Date d'achat</th>
+                            <th scope="col">Action</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for purchase in purchases %}
+
+                            <tr>
+
+                                <td>{{ purchase.id }}</td>
+
+                                <td>{{ purchase.user.email }}</td>
+
+                                {# Display the purchased cursus or lesson #}
+                                <td>
+
+                                    {% if purchase.cursus %}
+
+                                        {{ purchase.cursus.title }}
+
+                                    {% elseif purchase.lesson %}
+
+                                        {{ purchase.lesson.title }}
+
+                                    {% else %}
+
+                                        Non renseigné
+
+                                    {% endif %}
+
+                                </td>
+
+                                <td>
+                                    {{ purchase.amount
+                                        |number_format(2, ',', ' ') }} €
+                                </td>
+
+                                {# Display the payment status in French #}
+                                <td>
+
+                                    <span class="admin-purchase-status">
+
+                                        {% if purchase.status == 'paid' %}
+
+                                            Payé
+
+                                        {% elseif purchase.status == 'pending' %}
+
+                                            En attente
+
+                                        {% elseif purchase.status == 'failed' %}
+
+                                            Échoué
+
+                                        {% elseif purchase.status == 'cancelled' %}
+
+                                            Annulé
+
+                                        {% elseif purchase.status == 'refunded' %}
+
+                                            Remboursé
+
+                                        {% else %}
+
+                                            {{ purchase.status }}
+
+                                        {% endif %}
+
+                                    </span>
+
+                                </td>
+
+                                <td>
+
+                                    {{ purchase.purchasedAt
+                                        ? purchase.purchasedAt|date('d/m/Y')
+                                        : 'Non renseignée' }}
+
+                                </td>
+
+                                {# Open purchase details and preserve filters #}
+                                <td>
+
+                                    <a
+                                        href="{{ path(
+                                            'app_admin_purchases',
+                                            filters|merge({
+                                                purchase: purchase.id
+                                            })
+                                        ) }}#purchase-details"
+                                        class="admin-purchase-view-button"
+                                    >
+                                        Voir
+                                    </a>
+
+                                </td>
+
+                            </tr>
+
+                        {% else %}
+
+                            <tr>
+
+                                <td colspan="7">
+
+                                    {% if errors is empty %}
+
+                                        Aucun achat trouvé.
+
+                                    {% else %}
+
+                                        Veuillez corriger les critères de recherche.
+
+                                    {% endif %}
+
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        {# Selected purchase details: read-only information #}
+        {% if selectedPurchase is not null %}
+
+            <section
+                class="admin-user-details"
+                id="purchase-details"
+                aria-label="Détails de l'achat"
+            >
+
+                <div class="admin-user-details-header">
+
+                    <h2>
+                        Détails de l'achat n° {{ selectedPurchase.id }}
+                    </h2>
+
+                    <div class="admin-user-details-actions">
+
+                        {# Close details while preserving search filters #}
+                        <a
+                            href="{{ path(
+                                'app_admin_purchases',
+                                filters
+                            ) }}"
+                            class="admin-user-close-button"
+                            aria-label="Fermer les détails"
+                        >
+                            ×
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <div class="admin-user-details-content">
+
+                    {# Customer information #}
+                    <h3>Informations du client</h3>
+
+                    <div class="admin-user-detail-row">
+
+                        <strong>Nom complet :</strong>
+
+                        <span>
+                            {{ selectedPurchase.user.fullName }}
+                        </span>
+
+                    </div>
+
+                    <div class="admin-user-detail-row">
+
+                        <strong>Adresse e-mail :</strong>
+
+                        <span>
+                            {{ selectedPurchase.user.email }}
+                        </span>
+
+                    </div>
+
+                    {# Purchased item information #}
+                    <h3>Informations de l'achat</h3>
+
+                    <div class="admin-user-detail-row">
+
+                        <strong>Type d'achat :</strong>
+
+                        <span>
+
+                            {% if selectedPurchase.cursus %}
+
+                                Cursus
+
+                            {% elseif selectedPurchase.lesson %}
+
+                                Leçon
+
+                            {% else %}
+
+                                Non renseigné
+
+                            {% endif %}
+
+                        </span>
+
+                    </div>
+
+                    <div class="admin-user-detail-row">
+
+                        <strong>Formation / Leçon :</strong>
+
+                        <span>
+
+                            {% if selectedPurchase.cursus %}
+
+                                {{ selectedPurchase.cursus.title }}
+
+                            {% elseif selectedPurchase.lesson %}
+
+                                {{ selectedPurchase.lesson.title }}
+
+                            {% else %}
+
+                                Non renseignée
+
+                            {% endif %}
+
+                        </span>
+
+                    </div>
+
+                    {# Payment information #}
+                    <div class="admin-user-detail-row">
+
+                        <strong>Montant :</strong>
+
+                        <span>
+
+                            {{ selectedPurchase.amount
+                                |number_format(2, ',', ' ') }} €
+
+                        </span>
+
+                    </div>
+
+                    <div class="admin-user-detail-row">
+
+                        <strong>Statut du paiement :</strong>
+
+                        <span>
+
+                            {% if selectedPurchase.status == 'paid' %}
+
+                                Payé
+
+                            {% elseif selectedPurchase.status == 'pending' %}
+
+                                En attente
+
+                            {% elseif selectedPurchase.status == 'failed' %}
+
+                                Échoué
+
+                            {% elseif selectedPurchase.status == 'cancelled' %}
+
+                                Annulé
+
+                            {% elseif selectedPurchase.status == 'refunded' %}
+
+                                Remboursé
+
+                            {% else %}
+
+                                {{ selectedPurchase.status }}
+
+                            {% endif %}
+
+                        </span>
+
+                    </div>
+
+                    <div class="admin-user-detail-row">
+
+                        <strong>Date d'achat :</strong>
+
+                        <span>
+
+                            {{ selectedPurchase.purchasedAt
+                                ? selectedPurchase.purchasedAt
+                                    |date('d/m/Y à H:i')
+                                : 'Non renseignée' }}
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        {% endif %}
+
+        {# Purchase details information #}
+        <div class="admin-purchases-info">
+
+            <span class="admin-purchases-info-icon"
+                  aria-hidden="true">
+                ⓘ
+            </span>
+
+            <p>
+                Le bouton « Voir » permet de consulter le détail
+                d’un achat (client, formation/leçon achetée,
+                montant, date et statut du paiement).
+            </p>
+
+        </div>
+
+    </section>
+
+{% endblock %}

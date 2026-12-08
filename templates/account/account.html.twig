@@ -1,0 +1,120 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon compte - Knowledge Learning{% endblock %}
+
+{% block body %}
+
+    <section class="account-page">
+
+        <h1>Mon compte</h1>
+
+        <p class="account-intro">
+            Consultez vos informations personnelles
+            et gérez la sécurité de votre compte.
+        </p>
+
+        {# Display success messages #}
+        {% for message in app.flashes('success') %}
+
+            <div class="formation-alert formation-alert-success"
+                 role="status">
+                {{ message }}
+            </div>
+
+        {% endfor %}
+
+        <section class="account-card">
+
+            <h2>Mes informations personnelles</h2>
+
+            <div class="account-information">
+
+                {# Display the customer's full name #}
+                <div class="account-field">
+
+                    <span class="account-label">
+                        Nom complet
+                    </span>
+
+                    <span class="account-value">
+                        {{ account.fullName }}
+                    </span>
+
+                </div>
+
+                {# Display the customer's email address #}
+                <div class="account-field">
+
+                    <span class="account-label">
+                        Adresse e-mail
+                    </span>
+
+                    <span class="account-value">
+                        {{ account.email }}
+                    </span>
+
+                </div>
+
+                {# Display the email verification status #}
+                <div class="account-field">
+
+                    <span class="account-label">
+                        Vérification de l'adresse e-mail
+                    </span>
+
+                    <span class="account-value">
+                        {{ account.isVerified
+                            ? 'Vérifiée'
+                            : 'Non vérifiée' }}
+                    </span>
+
+                </div>
+
+                {# Display the account creation date #}
+                <div class="account-field">
+
+                    <span class="account-label">
+                        Date de création du compte
+                    </span>
+
+                    <span class="account-value">
+                        {{ account.createdAt
+                            ? account.createdAt|date('d/m/Y')
+                            : 'Non renseignée' }}
+                    </span>
+
+                </div>
+
+            </div>
+
+            {# Open the profile editing page #}
+            <a
+                href="{{ path('app_account_edit') }}"
+                class="account-password-button"
+            >
+                Modifier mes informations
+            </a>
+
+        </section>
+
+        <section class="account-card account-security">
+
+            <h2>Sécurité du compte</h2>
+
+            <p>
+                Protégez votre compte en modifiant votre mot de passe.
+            </p>
+
+            {# Open the secure password change page #}
+            <a
+                href="{{ path('app_account_password') }}"
+                class="account-password-button"
+            >
+                Changer mon mot de passe
+            </a>
+
+        </section>
+
+    </section>
+
+{% endblock %}

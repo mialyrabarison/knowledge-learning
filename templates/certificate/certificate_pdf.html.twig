@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Certificat - Knowledge Learning</title>
+
+    <style>
+
+        @page {
+            size: A4 landscape;
+            margin: 15mm;
+        }
+
+        body {
+            font-family: "DejaVu Sans", sans-serif;
+            color: #234c70;
+            text-align: center;
+            margin: 0;
+        }
+
+        .certificate {
+            border: 3px solid #234c70;
+            padding: 8px;
+        }
+
+        .certificate-inner {
+            border: 1px solid #bc9d60;
+            padding: 22px 30px;
+        }
+
+        .company-name {
+            font-size: 26px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .slogan {
+            font-size: 12px;
+            color: #666666;
+        }
+
+        .separator {
+            border: 0;
+            border-top: 1px solid #bc9d60;
+            margin: 18px 0;
+        }
+
+        .certificate-title {
+            font-size: 30px;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        .description {
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .customer-name {
+            font-size: 28px;
+            font-weight: bold;
+            margin: 18px 0;
+        }
+
+        .theme-name {
+            font-size: 26px;
+            font-weight: bold;
+            text-transform: uppercase;
+            color: #234c70;
+            margin: 18px 0;
+        }
+
+        .certificate-information {
+            width: 100%;
+            margin-top: 20px;
+            font-size: 12px;
+        }
+
+        .certificate-information td {
+            width: 50%;
+            text-align: center;
+            padding: 6px;
+        }
+
+        .reference {
+            font-size: 10px;
+            color: #666666;
+            margin-top: 22px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    {# Certificate document layout #}
+    <div class="certificate">
+
+        <div class="certificate-inner">
+
+            {# Company identity #}
+            <div class="company-name">
+                KNOWLEDGE LEARNING
+            </div>
+
+            <div class="slogan">
+                Développez vos compétences
+            </div>
+
+            <hr class="separator">
+
+            {# Certificate title #}
+            <div class="certificate-title">
+                CERTIFICAT DE RÉUSSITE
+            </div>
+
+            <p class="description">
+                Ce certificat est décerné à
+            </p>
+
+            {# Display the certificate owner's full name #}
+            <div class="customer-name">
+                {{ certificate.user.fullName }}
+            </div>
+
+            <p class="description">
+                Pour avoir suivi et validé avec succès
+                l'ensemble des formations du thème
+            </p>
+
+            {# Display the completed theme #}
+            <div class="theme-name">
+                {{ certificate.theme.name }}
+            </div>
+
+            <hr class="separator">
+
+            {# Display the certification date and issuing company #}
+            <table class="certificate-information">
+
+                <tr>
+
+                    <td>
+                        Date d'obtention
+                    </td>
+
+                    <td>
+                        Délivré par
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <td>
+                        <strong>
+                            {{ certificate.obtainedAt|date('d/m/Y') }}
+                        </strong>
+                    </td>
+
+                    <td>
+                        <strong>
+                            Knowledge Learning
+                        </strong>
+                    </td>
+
+                </tr>
+
+            </table>
+
+            {# Display the unique certificate reference #}
+            <div class="reference">
+
+                Référence du certificat :
+                KL-{{ "%06d"|format(certificate.id) }}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

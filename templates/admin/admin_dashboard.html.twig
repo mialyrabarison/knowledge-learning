@@ -1,0 +1,121 @@
+{% extends 'admin/base_admin.html.twig' %}
+
+{% block title %}Tableau de bord - Knowledge Learning{% endblock %}
+
+{% block body %}
+
+    <section class="admin-dashboard-page">
+
+        <h1>Tableau de bord</h1>
+
+        <p class="admin-dashboard-intro">
+            Vue d'ensemble de la plateforme Knowledge Learning.
+        </p>
+
+        {# Display real dashboard statistics #}
+        <div class="admin-statistics">
+
+            {% for statistic in statistics %}
+
+                <article class="admin-stat-card">
+
+                    <span class="admin-stat-icon" aria-hidden="true">
+                        {{ statistic.icon }}
+                    </span>
+
+                    <strong class="admin-stat-value">
+                        {{ statistic.value }}
+                    </strong>
+
+                    <span class="admin-stat-label">
+                        {{ statistic.label }}
+                    </span>
+
+                </article>
+
+            {% endfor %}
+
+        </div>
+
+        {# Display the five latest completed purchases #}
+        <section class="admin-recent-purchases">
+
+            <h2>Derniers achats</h2>
+
+            <div class="admin-table-wrapper">
+
+                <table class="admin-purchases-table">
+
+                    <thead>
+
+                        <tr>
+                            <th scope="col">Client</th>
+                            <th scope="col">Formation achetée</th>
+                            <th scope="col">Date</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for purchase in recentPurchases %}
+
+                            <tr>
+
+                                {# Display the customer's full name #}
+                                <td>
+                                    {{ purchase.user.fullName }}
+                                </td>
+
+                                {# Display the purchased cursus or lesson #}
+                                <td>
+
+                                    {% if purchase.cursus %}
+
+                                        {{ purchase.cursus.title }}
+
+                                    {% elseif purchase.lesson %}
+
+                                        {{ purchase.lesson.title }}
+
+                                    {% else %}
+
+                                        Non renseigné
+
+                                    {% endif %}
+
+                                </td>
+
+                                {# Display the purchase date #}
+                                <td>
+
+                                    {{ purchase.purchasedAt
+                                        ? purchase.purchasedAt|date('d/m/Y')
+                                        : 'Non renseignée' }}
+
+                                </td>
+
+                            </tr>
+
+                        {% else %}
+
+                            {# Display a message when no purchases exist #}
+                            <tr>
+                                <td colspan="3">
+                                    Aucun achat enregistré.
+                                </td>
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </section>
+
+{% endblock %}

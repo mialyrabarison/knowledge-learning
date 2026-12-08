@@ -1,0 +1,115 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes formations - Knowledge Learning{% endblock %}
+
+{% block body %}
+
+    <section class="my-formations-page">
+
+        <h1>Mes formations</h1>
+
+        <p class="my-formations-intro">
+            Retrouvez les leçons que vous avez achetées
+            et poursuivez votre apprentissage.
+        </p>
+
+        {# Display the customer's purchased formations #}
+        {% for formation in myFormations %}
+
+            <section class="my-formation-card">
+
+                {# Display the theme name and validation status #}
+                <h2 class="my-formation-theme">
+
+                    Thème : {{ formation.theme }}
+
+                    <span style="float: right;">
+                        Statut : {{ formation.themeStatus }}
+                    </span>
+
+                </h2>
+
+                {# Display the course title #}
+                <h3 class="my-formation-cursus">
+                    Cursus : {{ formation.cursus }}
+                </h3>
+
+                <div class="my-formation-lessons">
+
+                    {# Display purchased lessons and validation status #}
+                    {% for lesson in formation.lessons %}
+
+                        <div class="my-formation-lesson">
+
+                            <span class="my-lesson-title">
+                                Leçon {{ lesson.position }} :
+                                {{ lesson.title }}
+                            </span>
+
+                            <span class="my-lesson-status">
+                                Statut :
+                                {{ lesson.validated
+                                    ? 'Validée'
+                                    : 'Non validée' }}
+                            </span>
+
+                            <a
+                                href="{{ path('app_lesson', {
+                                    'id': lesson.id
+                                }) }}"
+                                class="access-button"
+                            >
+                                Accéder
+                            </a>
+
+                        </div>
+
+                    {% else %}
+
+                        <p>Aucune leçon disponible.</p>
+
+                    {% endfor %}
+
+                </div>
+
+                {# Display the course validation status #}
+                <div class="my-cursus-status">
+
+                    <strong>Statut du cursus :</strong>
+
+                    {{ formation.cursusStatus }}
+
+                </div>
+
+                {# Display the certification when it has been obtained #}
+                {% if formation.certificateObtained %}
+
+                    <div class="my-cursus-status">
+
+                        <strong>✓ Certificat obtenu</strong>
+
+                        —
+                        <a href="{{ path('app_certificates') }}">
+                            Voir mes certificats
+                        </a>
+
+                    </div>
+
+                {% endif %}
+
+            </section>
+
+        {% else %}
+
+            {# Display a message when the customer has no purchases #}
+            <p>Vous n’avez encore acheté aucune formation.</p>
+
+            <a href="{{ path('app_formations') }}">
+                Découvrir nos formations
+            </a>
+
+        {% endfor %}
+
+    </section>
+
+{% endblock %}

@@ -1,0 +1,199 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ cursus.title }} - Knowledge Learning{% endblock %}
+
+{% block body %}
+
+    <section class="formations-page">
+
+        {# Display the selected cursus information #}
+        <header class="formations-intro">
+
+            <div class="formations-title-row">
+
+                <h1>{{ cursus.title }}</h1>
+
+                {% if not is_granted('ROLE_ADMIN') %}
+
+                    <a href="{{ path('app_cart') }}"
+                       class="cart-link">
+
+                        <span class="cart-icon"
+                              aria-hidden="true">🛒</span>
+
+                        <span>Voir mon panier</span>
+
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+        </header>
+
+        <section class="formation-theme">
+
+            <h2 class="theme-title">
+                Thème : {{ cursus.theme.name }}
+            </h2>
+
+            <article class="cursus-card">
+
+                {# Display the cursus description from the database #}
+                <div class="cursus-information">
+
+                    <h3>Présentation du cursus</h3>
+
+                    {% if cursus.description is not empty %}
+
+                        <p>{{ cursus.description|nl2br }}</p>
+
+                    {% else %}
+
+                        <p>Aucune description disponible.</p>
+
+                    {% endif %}
+
+                </div>
+
+                <div class="cursus-header">
+
+                    <div class="cursus-information">
+
+                        <h3>Cursus : {{ cursus.title }}</h3>
+
+                        <p class="cursus-price">
+                            Prix du cursus :
+                            <strong>
+                                {{ cursus.price|number_format(2, ',', ' ') }} €
+                            </strong>
+                        </p>
+
+                    </div>
+
+                    {% if not is_granted('ROLE_ADMIN') %}
+
+                        <div class="cursus-actions">
+
+                            {# Check whether the cursus is already purchased #}
+                            {% if cursusPurchased %}
+
+                                <span>✓ Cursus acheté</span>
+
+                            {% else %}
+
+                                {# Add the complete cursus to the cart #}
+                                <form method="post"
+                                      action="{{ path('app_cart_add_cursus', {
+                                          'id': cursus.id
+                                      }) }}">
+
+                                    <input type="hidden"
+                                           name="_token"
+                                           value="{{ csrf_token(
+                                               'add_cursus_' ~ cursus.id
+                                           ) }}">
+
+                                    <button type="submit"
+                                            class="add-to-cart-button">
+                                        Ajouter
+                                    </button>
+
+                                </form>
+
+                            {% endif %}
+
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+                {# Display all lessons belonging to the selected cursus #}
+                <div class="cursus-lessons">
+
+                    <h4>Leçons du cursus :</h4>
+
+                    <ul class="lessons-list">
+
+                        {% for lesson in lessons %}
+
+                            <li class="lesson-item">
+
+                                <span class="lesson-information">
+
+                                    Leçon {{ lesson.position }} :
+                                    {{ lesson.title }} —
+
+                                    <strong>
+                                        {{ lesson.price|number_format(2, ',', ' ') }} €
+                                    </strong>
+
+                                </span>
+
+                                {% if not is_granted('ROLE_ADMIN') %}
+
+                                    {% if lesson.accessible %}
+
+                                        {# Open an accessible lesson #}
+                                        <a href="{{ path('app_lesson', {
+                                            'id': lesson.id
+                                        }) }}"
+                                           class="access-button">
+
+                                            Accéder
+
+                                        </a>
+
+                                    {% else %}
+
+                                        {# Add an individual lesson to the cart #}
+                                        <form method="post"
+                                              action="{{ path('app_cart_add_lesson', {
+                                                  'id': lesson.id
+                                              }) }}">
+
+                                            <input type="hidden"
+                                                   name="_token"
+                                                   value="{{ csrf_token(
+                                                       'add_lesson_' ~ lesson.id
+                                                   ) }}">
+
+                                            <button type="submit"
+                                                    class="add-to-cart-button">
+                                                Ajouter
+                                            </button>
+
+                                        </form>
+
+                                    {% endif %}
+
+                                {% endif %}
+
+                            </li>
+
+                        {% else %}
+
+                            <li>Aucune leçon disponible.</li>
+
+                        {% endfor %}
+
+                    </ul>
+
+                </div>
+
+            </article>
+
+        </section>
+
+        {# Return to the training catalogue #}
+        <a href="{{ path('app_formations') }}"
+           class="continue-button">
+
+            ← Retour aux formations
+
+        </a>
+
+    </section>
+
+{% endblock %}

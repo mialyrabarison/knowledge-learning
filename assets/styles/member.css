@@ -1,0 +1,156 @@
+
+/* =========================================
+   KNOWLEDGE LEARNING - MEMBER HOME PAGE
+   ========================================= */
+
+/* Member homepage layout */
+.member-home {
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 65px 4% 75px;
+}
+
+/* =========================================
+   WELCOME SECTION
+   ========================================= */
+
+/* Two-column welcome layout */
+.member-hero {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    align-items: center;
+    gap: 55px;
+    margin-bottom: 75px;
+}
+
+/* Welcome heading */
+.member-hero-text h2 {
+    margin: 0 0 30px;
+    font-size: 42px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+/* Welcome description */
+.member-hero-text p {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+/* Welcome image container */
+.member-hero-image {
+    width: 100%;
+    overflow: hidden;
+}
+
+/* Welcome image */
+.member-hero-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* =========================================
+   LEARNING SECTIONS
+   ========================================= */
+
+/* Three-column layout */
+.member-home-sections {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+}
+
+/* Individual learning section */
+.member-home-section {
+    padding: 0 35px;
+}
+
+/* First section alignment */
+.member-home-section:first-child {
+    padding-left: 0;
+}
+
+/* Vertical separators */
+.member-home-section + .member-home-section {
+    border-left: 2px solid var(--color-secondary);
+}
+
+/* Section headings */
+.member-home-section h3 {
+    margin: 0 0 15px;
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+/* Section descriptions */
+.member-home-section p {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+   ========================================= */
+
+@media (max-width: 768px) {
+
+    /* Member homepage layout */
+    .member-home {
+        padding: 40px 5% 55px;
+    }
+
+    /* Single-column welcome layout */
+    .member-hero {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        margin-bottom: 45px;
+    }
+
+    /* Welcome heading */
+    .member-hero-text h2 {
+        font-size: 30px;
+        margin-bottom: 20px;
+    }
+
+    /* Welcome description */
+    .member-hero-text p {
+        font-size: 16px;
+    }
+
+    /* Learning sections */
+    .member-home-sections {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    /* Individual sections */
+    .member-home-section {
+        padding: 0 0 25px;
+    }
+
+    .member-home-section:first-child {
+        padding-left: 0;
+    }
+
+    /* Horizontal separators on mobile */
+    .member-home-section + .member-home-section {
+        border-left: none;
+        border-top: 2px solid var(--color-secondary);
+        padding-top: 25px;
+    }
+
+    /* Section headings */
+    .member-home-section h3 {
+        font-size: 23px;
+    }
+
+    /* Section descriptions */
+    .member-home-section p {
+        font-size: 16px;
+    }
+}

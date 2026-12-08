@@ -1,0 +1,127 @@
+
+/* =========================================
+   KNOWLEDGE LEARNING - ADMIN DASHBOARD
+   ========================================= */
+
+.admin-dashboard-page {
+    width: 100%;
+}
+
+.admin-dashboard-page h1 {
+    margin: 0 0 10px;
+    font-size: 36px;
+    line-height: 1.3;
+}
+
+.admin-dashboard-intro {
+    margin: 0 0 35px;
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+/* Dashboard statistics */
+.admin-statistics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.admin-stat-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 170px;
+    padding: 20px;
+    border: 2px solid #384050;
+    border-radius: 8px;
+    background-color: #ffffff;
+    text-align: center;
+}
+
+.admin-stat-icon {
+    font-size: 30px;
+    line-height: 1;
+    color: #00497c;
+}
+
+.admin-stat-value {
+    font-size: 34px;
+}
+
+.admin-stat-label {
+    font-size: 17px;
+}
+
+/* Latest purchases */
+.admin-recent-purchases {
+    border: 2px solid #384050;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.admin-recent-purchases h2 {
+    margin: 0;
+    padding: 16px 20px;
+    border-bottom: 2px solid #384050;
+    background-color: #f1f8fc;
+    font-size: 23px;
+}
+
+.admin-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.admin-purchases-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+    text-align: left;
+}
+
+.admin-purchases-table th,
+.admin-purchases-table td {
+    padding: 14px 18px;
+    border-bottom: 1px solid #384050;
+}
+
+.admin-purchases-table th {
+    background-color: #f1f8fc;
+    font-weight: bold;
+}
+
+.admin-purchases-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Responsive dashboard */
+@media (max-width: 900px) {
+    .admin-statistics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 550px) {
+    .admin-dashboard-page h1 {
+        font-size: 28px;
+    }
+
+    .admin-dashboard-intro {
+        font-size: 15px;
+    }
+
+    .admin-statistics {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-stat-card {
+        min-height: 135px;
+    }
+
+    .admin-purchases-table {
+        min-width: 500px;
+    }
+}
